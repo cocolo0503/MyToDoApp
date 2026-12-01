@@ -23,6 +23,15 @@ const App = () => {
   const removeTodo = (id: string) => {
     setTodos((currentTodos) => currentTodos.filter((todo) => todo.id !== id));
   };
+
+  const updateIsDone = (id: string) => {
+    setTodos((currentTodos) =>
+      currentTodos.map((todo) =>
+        todo.id === id ? { ...todo, isDone: !todo.isDone } : todo
+      )
+    );
+  };
+
   // タスク名のバリデーション
   const isValidTodoName = (name: string): string => {
     if (name.length < 2 || name.length > 32) {
@@ -81,9 +90,13 @@ const App = () => {
         />
       </div>
 
-      {/* タスク一覧 */}
+      {/* タスク一覧（ここ1箇所だけにする） */}
       <div className="mb-6">
-        <TodoList todos={todos} removeTodo={removeTodo} />
+        <TodoList
+          todos={todos}
+          removeTodo={removeTodo}
+          updateIsDone={updateIsDone}
+        />
       </div>
 
       {/* 新規タスク追加フォーム */}

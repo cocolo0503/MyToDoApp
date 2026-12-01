@@ -7,6 +7,7 @@ import { faStar, faClock, faTrash } from "@fortawesome/free-solid-svg-icons";
 type Props = {
   todos: Todo[];
   removeTodo: (id: string) => void;
+  updateIsDone: (id: string) => void;
 };
 
 const TodoList = (props: Props) => {
@@ -33,7 +34,7 @@ const TodoList = (props: Props) => {
               <input
                 type="checkbox"
                 checked={todo.isDone}
-                readOnly
+                onChange={() => props.updateIsDone(todo.id)}
                 className="size-4 cursor-pointer accent-indigo-600"
               />
               <span
