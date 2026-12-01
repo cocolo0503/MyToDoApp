@@ -15,10 +15,14 @@ const App = () => {
   const [newTodoPriority, setNewTodoPriority] = useState(3);
   const [newTodoDeadline, setNewTodoDeadline] = useState<Date | null>(null);
   const [newTodoNameError, setNewTodoNameError] = useState("");
+  
 
   // 未完了タスクの数を計算
   const uncompletedCount = todos.filter((todo: Todo) => !todo.isDone).length;
 
+  const removeTodo = (id: string) => {
+    setTodos((currentTodos) => currentTodos.filter((todo) => todo.id !== id));
+  };
   // タスク名のバリデーション
   const isValidTodoName = (name: string): string => {
     if (name.length < 2 || name.length > 32) {
@@ -79,7 +83,7 @@ const App = () => {
 
       {/* タスク一覧 */}
       <div className="mb-6">
-        <TodoList todos={todos} />
+        <TodoList todos={todos} removeTodo={removeTodo} />
       </div>
 
       {/* 新規タスク追加フォーム */}
