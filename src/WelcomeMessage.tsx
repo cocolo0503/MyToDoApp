@@ -1,27 +1,29 @@
 import React from "react";
 
-// コンポーネントに渡す引数 (Props) の型を定義する
-// 型には Props という名前を付けることがよくあります。
 type Props = {
   name: string;
   uncompletedCount: number;
 };
 
-// WelcomeMessage という関数コンポーネントを定義する
-// コンポーネントの名前はパスカルケースで記述する
 const WelcomeMessage = (props: Props) => {
-  // JSX を返す前に、通常の TypeScript の処理を記述できる
+  // 現在の時刻を取得
   const currentTime = new Date();
-  const greeting =
-    currentTime.getHours() < 12 ? "おはようございます" : "こんにちは";
+  const currentHour = currentTime.getHours();
 
-  // 【重要】JSX を使って UI を記述し、return で返す
+  // 時間帯に応じた挨拶メッセージを決定
+  let greeting = "こんにちは！";
+  if (currentHour >= 5 && currentHour < 12) {
+    greeting = "おはようございます！";
+  } else if (currentHour >= 18 || currentHour < 5) {
+    greeting = "こんばんは！";
+  }
+
   return (
     <div className="text-blue-700">
-      {greeting}、{props.name}さん。未完了のタスクは{props.uncompletedCount}件です。
+      {greeting} {props.name}さん。現在の未完了タスクは{" "}
+      <span className="font-bold">{props.uncompletedCount}</span> 個です。
     </div>
   );
 };
 
-// 他のファイルから WelcomeMessage を import できるようにする
 export default WelcomeMessage;

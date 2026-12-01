@@ -1,13 +1,13 @@
 import type { Todo } from "./types";
-import { v4 as uuid } from "uuid"; // v4 を uuid という名前でインポート
+import { v4 as uuid } from "uuid";
 
 export const initTodos: Todo[] = [
   {
-    id: uuid(), // UUID v4 を生成してIDにセット
+    id: uuid(),
     name: "解析2の宿題",
     isDone: false,
     priority: 2,
-    deadline: new Date(2026, 10, 2, 17, 30),
+    deadline: new Date(2026, 11, 2, 17, 30),
   },
   {
     id: uuid(),
@@ -18,9 +18,9 @@ export const initTodos: Todo[] = [
   },
   {
     id: uuid(),
-    name: "基礎物理学3の宿題",
+    name: "基礎物理学3のレポート",
     isDone: false,
     priority: 1,
-    deadline: new Date(2026, 10, 11),
+    deadline: new Date(2026, 11, 11, 23, 59),
   },
 ];
