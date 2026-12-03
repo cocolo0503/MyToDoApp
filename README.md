@@ -1,31 +1,54 @@
-# TodoApp
+# ボクの考えた最強のToDoリスト (TodoApp)
 
-React、TypeScript、Tailwind CSS を使用し、ローカルストレージでデータを永続化した「Todoアプリ」です。
+React + TypeScript + Tailwind CSS を用いて開発したタスク管理Webアプリケーションです。  
+基本のCRUD操作（追加・表示・更新・削除）に加え、優先度に応じた並び替え機能や入力バリデーションを実装しています。
 
-## 開発履歴
+## 公開URL（GitHub Pages）
 
-- 2026年10月16日：プロジェクト開始
+- https://cocolo0503.github.io/MyToDoApp/
 
-## ライセンス
+## 主な機能
 
-MIT License
+1. **タスクの新規追加とリアルタイムバリデーション**
+   - タスク名（2〜32文字制限）、優先度（1〜3の3段階）、期限日時（任意）を指定してタスクを登録できます。
+   - 文字数制限を満たしていない場合はエラーメッセージと赤枠で即時フィードバックを行い、不正な入力での登録を防止しています。
+2. **完了状態の切り替え（チェックボックス）**
+   - チェックボックスをクリックすることで、タスクの完了・未完了をワンクリックで切り替えられます。
+   - 完了済みタスクには打ち消し線が引かれ、画面上部の未完了タスク数もリアルタイムに連動して更新されます。
+3. **タスクの削除機能**
+   - 各タスクの「削除」ボタンから不要になったタスクを個別に削除できます。
+4. **優先度順の並び替え（ソート切り替え）**
+   - 優先度が高いタスク（星の数が多い順）を上位に表示するソート機能と、登録順表示をボタンひとつで切り替えられます。
+5. **時間帯に応じた挨拶メッセージ**
+   - アクセスした時間帯（朝・昼・夜）に応じて挨拶が変化し、現在の未完了タスク数をわかりやすく表示します。
 
-Copyright (c) 2026 Itsuki0503
+## 工夫・こだわりポイント
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+- **イミュータブル（不変）な状態管理**
+  - Reactの `useState` による再レンダリングを正しく機能させるため、配列の更新・削除・並び替えには元の配列を破壊するメソッド（`push` や破壊的 `sort`）を使わず、スプレッド構文（`[...todos]`）や `map`・`filter` を用いて新しい配列を生成しています。
+- **コンポーネント分割とProps設計**
+  - ヘッダー挨拶（`WelcomeMessage`）、タスク一覧（`TodoList`）、アプリ全体の状態管理（`App`）に役割を分離し、保守性と可読性を高めました。
+- **直感的で視認性の高いUIデザイン**
+  - Tailwind CSS と FontAwesome アイコンを活用し、優先度を星の数で視覚化したり、条件付きスタイル（`tailwind-merge`）でエラー状態や選択中のソートボタンが一目で分かるデザインに仕上げました。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+## 使用技術
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+- **フロントエンド**: React 19 / TypeScript
+- **ビルドツール**: Vite
+- **スタイリング**: Tailwind CSS v4 / tailwind-merge
+- **アイコン**: FontAwesome
+- **日付処理**: Day.js
+- **ID生成**: uuid
+
+## ローカル環境での起動方法
+
+```bash
+# リポジトリのクローン
+git clone [https://github.com/cocolo0503/MyToDoApp.git](https://github.com/cocolo0503/MyToDoApp.git)
+cd MyToDoApp
+
+# 依存パッケージのインストール
+npm install
+
+# 開発サーバーの起動
+npm run dev
